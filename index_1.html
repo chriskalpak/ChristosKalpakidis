@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christos Kalpakidis — Philosophy</title>
+  <meta name="description" content="Christos Kalpakidis — Philosopher specializing in phenomenology, existentialism, and philosophy of mind. Lecturer at University of Crete, Post-doctoral Fellow at University of Athens." />
+  <meta name="keywords" content="Christos Kalpakidis, philosophy, phenomenology, existentialism, Sartre, philosophy of mind, ontology, University of Crete, University of Bonn" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --serif: 'EB Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --text: #1a1a18;
+      --muted: #5c5c57;
+      --faint: #909088;
+      --border: rgba(0,0,0,0.1);
+      --border-mid: rgba(0,0,0,0.18);
+      --bg: #faf9f7;
+      --surface: #f2f0ec;
+      --accent: #2a4a7f;
+      --accent-light: #e8eef7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .nav-name {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+
+    /* ── LAYOUT ── */
+    .site {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; padding-top: 3rem; }
+    .page.active { display: block; }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--faint);
+      padding-bottom: 0.85rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .subsection-label {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 2.5rem 0 1rem;
+    }
+
+    /* ── HOME ── */
+    .home-name {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .home-body {
+      max-width: 600px;
+    }
+    .home-body p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 1.1rem;
+    }
+    .home-body p:last-of-type { margin-bottom: 0; }
+    .home-body a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-mid);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s;
+    }
+    .home-body a:hover { text-decoration-color: var(--text); }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2rem;
+    }
+    .tag {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border-mid);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub-list { list-style: none; }
+    .pub-item {
+      padding: 1.35rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .pub-item:first-child { border-top: 0.5px solid var(--border); }
+    .pub-year {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--faint);
+      margin-bottom: 5px;
+    }
+    .pub-title {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .pub-venue {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .pub-venue a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .pub-venue a:hover { text-decoration: underline; }
+    .pub-badge {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 7px;
+      vertical-align: middle;
+      background: #fef3e2;
+      color: #92580a;
+      border: 0.5px solid #f5c97a;
+    }
+    .pub-badge.review {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: #b5c9e8;
+    }
+
+    .research-intro {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text);
+      max-width: 620px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── TEACHING ── */
+    .teaching-item {
+      padding: 1.2rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .teaching-item:first-child { border-top: 0.5px solid var(--border); }
+    .teaching-title {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .teaching-meta {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-intro {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text);
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 0.9rem;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+    }
+    .contact-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--faint);
+    }
+    .contact-row a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-mid);
+      text-underline-offset: 3px;
+    }
+    .contact-row a:hover { text-decoration-color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 1.75rem 2rem;
+      margin-top: 4rem;
+    }
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .site { padding: 0 1rem 4rem; }
+      .home-name { font-size: 26px; }
+      .nav-links { gap: 1.1rem; }
+      footer { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-name" href="#" onclick="showPage('home');return false;">Christos Kalpakidis</a>
+      <ul class="nav-links">
+        <li><a href="#" id="nav-home" class="active" onclick="showPage('home');return false;">Home</a></li>
+        <li><a href="#" id="nav-research" onclick="showPage('research');return false;">Research</a></li>
+        <li><a href="#" id="nav-teaching" onclick="showPage('teaching');return false;">Teaching</a></li>
+        <li><a href="#" id="nav-contact" onclick="showPage('contact');return false;">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="site">
+
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <h1 class="home-name">Christos Kalpakidis</h1>
+      <div class="home-body">
+        <p>I am a philosopher specializing in post-Kantian European philosophy, with a focus on phenomenology, existentialism, and philosophy of mind. I hold a PhD (<em>Summa cum laude</em>) from the University of Bonn and am currently Lecturer in Philosophy of Mind at the <a href="https://en.uoc.gr/" target="_blank">University of Crete</a> and a Post-doctoral Fellow at the University of Athens.</p>
+        <p>My work centers on Jean-Paul Sartre's early philosophy — exploring questions of freedom, consciousness, realism, and the structure of human existence. I am also interested in the intersections of existentialism with Marxism, feminist philosophy, and contemporary debates in cognitive science and AI.</p>
+        <p>Please feel free to <a href="#" onclick="showPage('contact');return false;">contact me</a> or learn more about my <a href="#" onclick="showPage('research');return false;">research</a> and <a href="#" onclick="showPage('teaching');return false;">teaching</a>.</p>
+        <div class="tag-row">
+          <span class="tag">Phenomenology</span>
+          <span class="tag">Existentialism</span>
+          <span class="tag">Philosophy of Mind</span>
+          <span class="tag">Ontology</span>
+          <span class="tag">Philosophy of Action</span>
+          <span class="tag">Sartre</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESEARCH -->
+    <div class="page" id="page-research">
+      <p class="section-label">Research</p>
+      <p class="research-intro">My research engages primarily with Sartre's early philosophy — <em>Being and Nothingness</em>, the <em>Transcendence of the Ego</em>, and his early phenomenological writings — focusing on the relationship between freedom, realism, and consciousness. I situate this work within broader debates in post-Kantian philosophy, including German Idealism, Wittgenstein, and contemporary philosophy of mind.</p>
+
+      <p class="subsection-label">Publications</p>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <div class="pub-year">2026</div>
+          <div class="pub-title">The Argument from Facticity: Reassessing Realism in Sartre's Early Philosophy</div>
+          <div class="pub-venue"><em>Humanities and Social Sciences Communications</em> 13, 498 &middot; <a href="https://doi.org/10.1057/s41599-026-07304-x" target="_blank">doi:10.1057/s41599-026-07304-x</a></div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-year">2026</div>
+          <div class="pub-title">Subjectivation and Power: Revisiting Jean-Paul Sartre's Existentialist-Marxism in the Age of AI</div>
+          <div class="pub-venue">In: <em>Humanism in the Age of AI</em> (ed. Ilievska), Transcript Verlag &middot; ISBN: 978-3-8394-3883-1</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-year">2025</div>
+          <div class="pub-title">Freedom and Truth: Sartre as a Reader of Descartes' <em>Meditations</em></div>
+          <div class="pub-venue"><em>Sartre Studies International</em> 31(1), 21–45 &middot; <a href="https://doi.org/10.3167/ssi.2025.310103" target="_blank">doi:10.3167/ssi.2025.310103</a></div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-year">2024</div>
+          <div class="pub-title">Realism and Freedom in Sartre's <em>Being and Nothingness</em> and Schelling's <em>Freiheitsschrift</em></div>
+          <div class="pub-venue">In: <em>Phenomenology and Transcendental Idealism</em> (ed. Ascarate et al.), Zeta Books, 171–192 &middot; <a href="https://doi.org/10.5840/zeta-pti20259" target="_blank">doi:10.5840/zeta-pti20259</a></div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-year">2024</div>
+          <div class="pub-title">Jenseits von Immunität und Transparenz: Sartre und Wittgenstein über Selbstbewusstsein und Wissen</div>
+          <div class="pub-venue">In: <em>Subjektivität revisited</em> (hg. Bonnemann and Betschart), Schwabe Verlag, 29–48</div>
+        </li>
+      </ul>
+
+      <p class="subsection-label">Forthcoming &amp; In Preparation</p>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <div class="pub-title">Between Marx and Fourier: Walter Benjamin and the Utopian Reconfiguration of History <span class="pub-badge">forthcoming 2026</span></div>
+          <div class="pub-venue">In: <em>Utopia, Dystopia, Retrotopia</em> (ed. Kuhar), Anthropos</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-title">Realismus, Wahrnehmung und Wissen: Jean-Paul Sartres situierter Infallibilismus <span class="pub-badge">forthcoming 2026</span></div>
+          <div class="pub-venue"><em>Philosophisches Jahrbuch</em>, Heft II</div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-title">Realism and Illusionism about Consciousness in the Introduction to Sartre's <em>Being and Nothingness</em> <span class="pub-badge review">under review</span></div>
+          <div class="pub-venue"><em>Phenomenology and the Cognitive Sciences</em></div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-title"><em>Freiheit und Realismus im frühen Werk von Jean-Paul Sartre</em> <span class="pub-badge review">in preparation</span></div>
+          <div class="pub-venue">Klostermann</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- TEACHING -->
+    <div class="page" id="page-teaching">
+      <p class="section-label">Teaching</p>
+
+      <p class="subsection-label">Current &amp; Recent</p>
+      <ul class="pub-list">
+        <li class="teaching-item">
+          <div class="teaching-title">Philosophy of Mind</div>
+          <div class="teaching-meta">Lecturer &mdash; University of Crete, Spring 2026</div>
+        </li>
+        <li class="teaching-item">
+          <div class="teaching-title">Ethics</div>
+          <div class="teaching-meta">Lecturer &mdash; International University of Applied Sciences, Fall 2025</div>
+        </li>
+        <li class="teaching-item">
+          <div class="teaching-title">Philosophy (Adult Education)</div>
+          <div class="teaching-meta">Instructor &mdash; VHS Bonn, Fall 2023–Fall 2025</div>
+        </li>
+        <li class="teaching-item">
+          <div class="teaching-title">Sartre's Philosophy of Freedom in Light of Contemporary Debates</div>
+          <div class="teaching-meta">Master Seminar &mdash; University of Bonn, Spring 2021</div>
+        </li>
+        <li class="teaching-item">
+          <div class="teaching-title">Epistemology</div>
+          <div class="teaching-meta">Philosophy Tutor &mdash; University of Bonn, Fall 2020 &amp; Fall 2021</div>
+        </li>
+      </ul>
+
+      <p class="subsection-label">Academic Organization</p>
+      <ul class="pub-list">
+        <li class="teaching-item">
+          <div class="teaching-title">Colloquium on French Philosophy</div>
+          <div class="teaching-meta">Organizer &mdash; University of Bonn, Fall 2018, 2020; Spring 2021; Fall 2022</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="page" id="page-contact">
+      <p class="section-label">Contact</p>
+      <p class="contact-intro">I welcome inquiries about my research, potential collaborations, or academic matters. Please write to me at either of the addresses below.</p>
+
+      <div class="contact-row">
+        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5H4.5a2.25 2.25 0 00-2.25 2.25m19.5 0-9.75 6.75L2.25 6.75"/></svg>
+        <a href="mailto:kalpakidis.c@uoc.gr">kalpakidis.c@uoc.gr</a>
+      </div>
+      <div class="contact-row">
+        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5H4.5a2.25 2.25 0 00-2.25 2.25m19.5 0-9.75 6.75L2.25 6.75"/></svg>
+        <a href="mailto:s5chkalp@uni-bonn.de">s5chkalp@uni-bonn.de</a>
+      </div>
+      <div class="contact-row" style="margin-top:0.5rem;">
+        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        <a href="https://orcid.org/0009-0007-1304-8010" target="_blank">ORCID: 0009-0007-1304-8010</a>
+      </div>
+      <div class="contact-row">
+        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+        <span>Kapellenstr. 2c, 53121 Bonn, Germany</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      Christos Kalpakidis &nbsp;&middot;&nbsp; <a href="mailto:kalpakidis.c@uoc.gr" style="color:inherit;">kalpakidis.c@uoc.gr</a>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      document.getElementById('nav-' + name).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
